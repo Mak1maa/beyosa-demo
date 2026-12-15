@@ -82,3 +82,28 @@ dialog[open]:has(.demo-switch){animation:demo-modal-fade .2s ease-out}
  .summary:has(.summary-actions) .fact strong{font-size:24px}
  .summary-actions button{width:100%;font-size:14px}
 }
+
+.scene picture{display:contents}
+.mobile-footer{display:none}
+@media(max-width:780px){
+ .header{display:none}
+ main{padding-block:16px}
+ .hero{height:600px;min-height:600px;display:block}
+ .hero-copy{padding:24px;position:relative}
+ .hero h1,.results h1{font-size:32px}
+ .hero .primary,.hero .secondary{width:100%}
+ .hero-visual{position:absolute;inset:auto 0 0;height:300px;pointer-events:none}
+ .hero-visual .hero-art,.hero-visual .hero-art.pillow{inset:0 auto 0 7%;width:86%;height:100%;object-fit:contain}
+ .products{grid-template-columns:1fr}
+ .product-visual{height:auto;aspect-ratio:1}
+ .product button{width:100%}
+ .mobile-footer{display:grid;gap:8px;background:#ebe4dd;padding:24px 16px 70px}
+ .mobile-footer strong{font-size:20px}
+ .mobile-footer span{line-height:1.5}
+ .scene picture img{object-fit:fill}
+}
+@media(max-width:780px){
+ .hero{background-image:url('assets/figma/mobile-bg.webp')}
+ .hero-visual .hero-art,.hero-visual .hero-art.pillow{content:url('assets/figma/mobile-m.webp')}
+ .hero-visual .hero-art.pillow{content:url('assets/figma/mobile-p.webp')}
+}

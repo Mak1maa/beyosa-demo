@@ -1,4 +1,5 @@
 const asset = id => `assets/figma/scene-${id}.webp`;
+const textileScenes = {"0":[32,43],"1":[31,42],"2":[30,41],"5":[29,40],"6":[28,39],"7":[27,38],"8":[26,37],"9":[25,36],"10":[24,35],"11":[23,34],"12":[22,33],"46":[10,21],"47":[9,20],"48":[8,19],"49":[7,18],"50":[6,17],"51":[5,16],"52":[4,15],"53":[3,14],"54":[2,13],"55":[1,12],"56":[0,11]};
 const option = (label, art, detail) => ({label, art, detail});
 const question = (title, help, options, initial = 0) => ({title, help, options, initial});
 const data = {
@@ -23,9 +24,9 @@ const data = {
   title:'Подбор подушки',action:'Подобрать подушку',noun:'Подушки',products:[[0,'Подушка Soft Dream','1 350 ₽','1 690 ₽','Для беременных'],[1,'Подушка Adaptive','7 900 ₽','9 900 ₽','Против храпа'],[2,'Подушка Soft Dream','1 350 ₽','1 690 ₽','Для беременных'],[0,'Подушка Soft Dream','1 350 ₽','1 690 ₽','Для беременных']],
   steps:[
    question('В какой позе вы чаще спите?','',[option('На боку',42),option('На спине',43),option('На животе',44),option('Часто меняю позу',45)]),
-   question('Какая высота подушки вам подходит?','',[option('Низкая',46),option('Средняя',47),option('Высокая',48),option('Не знаю',49)],1),
-   question('Какую мягкость подушки вы предпочитаете?','',[option('Мягкая',50),option('Средняя',51),option('Упругая',52),option('Не знаю',53)],1),
-   question('Какой размер подушки вам удобнее?','',[option('40 × 60 см',54),option('50 × 70 см',55),option('Без разницы',56)])
+   question('Какая высота вам удобна?','',[option('Низкая',46),option('Средняя',47),option('Высокая',48),option('Не знаю',49)],1),
+   question('Какую мягкость предпочитаете?','',[option('Мягкая',50),option('Средняя',51),option('Упругая',52),option('Не знаю',53)],1),
+   question('Какой размер подушки нужен?','',[option('40 × 60 см',54),option('50 × 70 см',55),option('Без разницы',56)])
   ]
  }
 };
@@ -117,11 +118,18 @@ function updateQuestion(focus){
   scene.append(note); return;
  }
  if(old?.dataset.art===String(art))return;
- if(old){old.className='image-out';setTimeout(()=>old.remove(),230);}
+ if(old){old.className='image-out';const outgoing=old.closest('picture')||old;setTimeout(()=>outgoing.remove(),230);}
  const img=new Image();
  img.alt='';img.src=asset(art);img.dataset.art=art;
  img.className=(art>=5&&art<=12)||(art>=50&&art<=53)?'load-in':'image-in';
- scene.append(img);
+ const textile=textileScenes[art];
+ if(!textile){scene.append(img);return;}
+ const picture=document.createElement('picture');
+ const mobile=document.createElement('source');
+ mobile.media='(max-width:780px)';
+ mobile.srcset=`assets/figma/v6-${textile[0]}.webp`;
+ img.src=`assets/figma/v6-${textile[1]}.webp`;
+ picture.append(mobile,img);scene.append(picture);
 }
 function select(i){
  const q=data[kind].steps[state.step],old=state.answers[state.step];
@@ -133,10 +141,9 @@ function select(i){
 }
 function size(){return kind==='m'?'160 × 200 см':state?.answers[3]===1?'50 × 70 см':'40 × 60 см';}
 function ranked(){return data[kind].products;}
-function summary(){
+function finishQuiz(){
  state.complete=true;save();
- const d=data[kind];
- panel('Подборка готова',`<div class="facts"><div class="fact"><img src="assets/figma/Fact2.svg" alt=""><div><span>Категория</span><strong>${d.noun}</strong></div></div><div class="fact"><img src="assets/figma/Fact3.svg" alt=""><div><span>Размер</span><strong>${size()}</strong></div></div><div class="fact"><img src="assets/figma/Fact4.svg" alt=""><div><span>Приоритет</span><strong>По вашим ответам</strong></div></div></div><div class="summary-actions"><button class="primary" data-act="results">Сразу к подборке</button></div>`);
+ dialog.close();view='results';renderPage();window.scrollTo(0,0);
 }
 function renderBasket(){
  panel('Корзина',basket.length?`<ul class="basket-list">${basket.map((item,i)=>`<li><div><strong>${item.name}</strong><p>${item.size} · ${item.count} шт.</p></div><button class="secondary" data-remove="${i}">Убрать</button></li>`).join('')}</ul><p>Демонстрационная корзина</p>`:'<p>Пока здесь пусто.</p>');
@@ -171,9 +178,8 @@ document.addEventListener('click',e=>{
   case 'close':dialog.close();break;
   case 'back':state.step--;save();showQuestion();break;
   case 'next':
-   if(state.step===data[kind].steps.length-1){summary();break;}
+   if(state.step===data[kind].steps.length-1){finishQuiz();break;}
    state.step++;save();showQuestion();break;
-  case 'results':dialog.close();view='results';renderPage();window.scrollTo(0,0);break;
  }
 });
 dialog.addEventListener('close',()=>{if(view==='hero'&&showFreshHero){showFreshHero=false;renderPage();}});
