@@ -123,12 +123,11 @@ function updateQuestion(focus){
  img.alt='';img.src=asset(art);img.dataset.art=art;
  img.className=(art>=5&&art<=12)||(art>=50&&art<=53)?'load-in':'image-in';
  const textile=textileScenes[art];
- if(!textile){scene.append(img);return;}
  const picture=document.createElement('picture');
  const mobile=document.createElement('source');
  mobile.media='(max-width:780px)';
- mobile.srcset=`assets/figma/v6-${textile[0]}.webp`;
- img.src=`assets/figma/v6-${textile[1]}.webp`;
+ mobile.srcset=`assets/figma/mobile-scene-${art}.webp`;
+ if(textile)img.src=`assets/figma/v6-${textile[1]}.webp`;
  picture.append(mobile,img);scene.append(picture);
 }
 function select(i){
