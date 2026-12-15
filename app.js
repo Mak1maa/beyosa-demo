@@ -1,5 +1,4 @@
-const asset = id => `assets/figma/scene-${id}.webp`;
-const textileScenes = {"0":[32,43],"1":[31,42],"2":[30,41],"5":[29,40],"6":[28,39],"7":[27,38],"8":[26,37],"9":[25,36],"10":[24,35],"11":[23,34],"12":[22,33],"46":[10,21],"47":[9,20],"48":[8,19],"49":[7,18],"50":[6,17],"51":[5,16],"52":[4,15],"53":[3,14],"54":[2,13],"55":[1,12],"56":[0,11]};
+const asset = id => `assets/figma/board-${id}.webp`;
 const option = (label, art, detail) => ({label, art, detail});
 const question = (title, help, options, initial = 0) => ({title, help, options, initial});
 const data = {
@@ -122,13 +121,7 @@ function updateQuestion(focus){
  const img=new Image();
  img.alt='';img.src=asset(art);img.dataset.art=art;
  img.className=(art>=5&&art<=12)||(art>=50&&art<=53)?'load-in':'image-in';
- const textile=textileScenes[art];
- const picture=document.createElement('picture');
- const mobile=document.createElement('source');
- mobile.media='(max-width:780px)';
- mobile.srcset=`assets/figma/mobile-scene-${art}.webp`;
- if(textile)img.src=`assets/figma/v6-${textile[1]}.webp`;
- picture.append(mobile,img);scene.append(picture);
+ scene.append(img);
 }
 function select(i){
  const q=data[kind].steps[state.step],old=state.answers[state.step];
