@@ -120,3 +120,69 @@ dialog[open]:has(.demo-switch){animation:demo-modal-fade .2s ease-out}
 
 /* Transparent Figma illustrations share one canvas across viewports. */
 .scene > img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: 100%; object-fit: contain; object-position: center; }
+
+/* Responsive quiz */
+.progress.unknown{visibility:hidden}
+.question h3:has(+.description:empty){margin-bottom:20px}
+.question .answers{display:flex;flex-direction:column;max-height:none;scrollbar-width:thin;scrollbar-color:#cec5bd #f4efed;scrollbar-gutter:auto}
+.question .answer,.question .answers.multi .answer{flex:none;min-height:48px;align-items:center;padding:11px 12px;line-height:24px}
+.question .answers.multi .answer:has(small){align-items:flex-start}
+.question .answer[aria-pressed=true]{border-color:#993516;background:#f4e9e6}
+.controls .primary:disabled{background:#d1d1d1;color:#777;opacity:1}
+.question .scene picture{display:block;position:absolute;inset:0}
+.question .scene picture img{display:block;object-fit:contain;object-position:center;width:100%;height:100%}
+.product-copy{padding:12px 0}
+.product .product-actions button{width:36px;height:36px;border-radius:50%;background:#ede7e2;display:grid;place-items:center;border:0;padding:0}
+.product-actions button[aria-pressed=true]{background:#993516}
+.product-actions button[aria-pressed=true] img{filter:brightness(0) invert(1)}
+.spec,.rating{font-size:14px;color:#625b56}
+.spec{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.rating{color:#993516}
+.product-visual>img,.product-visual.pillow>img{object-fit:contain}
+@media(min-width:781px){
+ .question-copy{height:420px;min-height:0}
+ .question-copy>*{flex:none}
+ .question-copy .answers{flex:0 1 auto;min-height:0;overflow-y:auto}
+ .question .controls{padding-top:16px}
+ .question h3{line-height:26px}
+ .controls button{padding-inline:8px}
+ .question .scene{align-self:center}
+ .demo-switch{bottom:8px}
+}
+@media(min-width:781px) and (max-width:1060px){
+ dialog:has(.question){padding:36px 24px;max-width:calc(100% - 32px)}
+ .question{gap:16px}
+ .question h3{font-size:21px;line-height:23px}
+ .question .description{font-size:15px;line-height:20px;margin-bottom:12px}
+ .controls button{font-size:14px}
+}
+@media(max-width:780px){
+ .question .answers.multi,.question .answers{overflow:visible;max-height:none;overscroll-behavior:auto}
+ .question h3:has(+.description:empty){margin-bottom:16px}
+ .question .answer,.question .answers.multi .answer{padding:11px 12px}
+ .question .controls button{font-size:clamp(12px,3.75vw,16px)}
+ .question .progress.unknown{display:none}
+ dialog[open]:has(.question) .demo-switch{position:absolute}
+ .hero p,.results p{font-size:16px;line-height:24px}
+ .results h1{margin-bottom:8px}
+ .results>p{margin-bottom:12px}
+ .products{margin-top:16px}
+ .hero-visual{max-height:46%}
+ .hero-copy{z-index:1}
+ body:has(dialog[open]){overflow:hidden}
+}
+.mobile-cart{display:none}
+@media(max-width:780px){
+ dialog[open]:has(.question){
+  overflow:hidden;
+  padding:calc(32px + env(safe-area-inset-top)) 0 calc(77px + env(safe-area-inset-bottom));
+ }
+ dialog:has(.question) .modal-scroll{position:relative;height:100%;overflow:auto;overscroll-behavior:contain;padding:0 16px 16px}
+ dialog[open]:has(.question) .modal-scroll .close{top:0}
+ #demo-switch{position:sticky;bottom:0;display:flex;justify-content:center;z-index:5;padding:6px 0 calc(6px + env(safe-area-inset-bottom));background:#f3efec}
+ #demo-switch .demo-switch{position:static;box-shadow:none}
+ #demo-switch .mobile-cart{display:block}
+ .mobile-footer{padding-bottom:20px}
+ .hero:has(.secondary) .hero-visual{max-height:37%}
+ .question .controls{position:fixed;bottom:0}
+}
